@@ -94,7 +94,7 @@ export function brandForDomain(reg) {
 export function scriptsOf(label) {
   const s = new Set();
   for (const ch of label) {
-    if (/[a-z]/i.test(ch)) s.add('Latin');
+    if (/\p{Script=Latin}/u.test(ch)) s.add('Latin');
     else if (/\p{Script=Cyrillic}/u.test(ch)) s.add('Cyrillic');
     else if (/\p{Script=Greek}/u.test(ch)) s.add('Greek');
     else if (/\p{L}/u.test(ch)) s.add('Other');

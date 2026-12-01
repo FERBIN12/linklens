@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>LinkLens: see where a link really goes</title>
+  <meta name="description" content="Paste a suspicious link or message. LinkLens explains in plain language where each link really goes and which warning signs it has. Works offline; nothing leaves your device.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the checker</a>
+  <header class="top">
+    <div class="wrap">
+      <p class="brand"><span class="logo" aria-hidden="true">◎</span> LinkLens</p>
+      <p class="tag">See where a link really goes, before you tap it.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section aria-labelledby="check-h">
+      <h1 id="check-h">Check a link or a whole message</h1>
+      <p class="privacy"><strong>Private by design:</strong> everything runs on this page, on your device. LinkLens never opens, visits or sends the link anywhere.</p>
+      <form id="form">
+        <label for="message">Paste the suspicious link, text message or email here</label>
+        <textarea id="message" rows="6" spellcheck="false" autocomplete="off" aria-describedby="hint" placeholder="Example: Your package is on hold. Update your address at ..."></textarea>
+        <p id="hint" class="hint">Tip: press Ctrl+Enter to check. Emails copied as HTML also work, so we can compare the link text with the real address.</p>
+        <div class="actions">
+          <button type="submit" class="primary">Check links</button>
+          <button type="button" id="clear" class="secondary">Clear</button>
+        </div>
+      </form>
+
+      <details class="examples-box">
+        <summary>Try an example message (all made up)</summary>
+        <ul id="examples" class="examples"></ul>
+      </details>
+    </section>
+
+    <section aria-labelledby="results-h" class="results-section">
+      <h2 id="results-h" class="visually-hidden">Results</h2>
+      <div id="live" aria-live="polite">
+        <p id="summary" class="summary"></p>
+        <div id="results"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="limits-h" class="limits">
+      <h2 id="limits-h">What LinkLens can and cannot tell you</h2>
+      <ul>
+        <li>It reads the <em>address</em> only. It cannot see the page, so a link with no warning signs can still be a scam.</li>
+        <li>It cannot see where shortened links (like bit.ly) lead.</li>
+        <li>Its list of commonly copied brands is small (about 45), and its list of domain endings is partial.</li>
+        <li>It does not replace your browser's own protection, your bank's advice, or common sense: if a message rushes you or asks for money or codes, stop and check another way.</li>
+      </ul>
+      <p class="help">If in doubt: do not tap. Open the company's app or type its address yourself, or call a number you already trust.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>LinkLens is open source (MIT). Made for SafeSpace Hacks 2026. No tracking, no cookies, no network requests.</p>
+  </footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -142,6 +142,8 @@ export function checkRedirectParam(ctx, analyzeNested) {
     const nested = analyzeNested ? analyzeNested(target) : null;
     const nreg = nested ? nested.reg : registrableDomain(parseLink(target).host);
     if (nreg === p.reg) continue; // redirect inside the same site is normal
+    const ownBrand = brandForDomain(p.reg);
+    if (ownBrand && ownBrand === brandForDomain(nreg)) continue; // e.g. microsoftonline.com -> office.com
     const sev = nested && SEVERITY_RANK[nested.level] >= SEVERITY_RANK.high ? 'high' : 'medium';
     out.push(f('redirect-param', sev, 'A second address is hidden inside this link',
       `This link contains another address, "${nreg || target}", that you may be sent on to. Scammers use trusted sites as a springboard to a bad one. LinkLens checked that hidden address too (see below).`,

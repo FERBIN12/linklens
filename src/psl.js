@@ -13,6 +13,8 @@ export const SUFFIXES = new Set([
   'org.au', 'nz', 'co.nz', 'br', 'com.br', 'mx', 'com.mx', 'ar', 'com.ar', 'co.in', 'ac.in', 'gov.in', 'sg',
   'com.sg', 'hk', 'com.hk', 'za', 'co.za', 'ng', 'com.ng', 'ke', 'co.ke', 'tr', 'com.tr', 'eu', 'asia', 'tk', 'ml',
   'ga', 'cf', 'gq', 'su',
+  // reserved for documentation and testing (RFC 2606), used by the built-in examples
+  'example', 'test', 'invalid',
   // a few "private" suffixes where anyone can get a subdomain
   'github.io', 'gitlab.io', 'blogspot.com', 'herokuapp.com', 'appspot.com', 'web.app', 'firebaseapp.com',
   'pages.dev', 'workers.dev', 'netlify.app', 'vercel.app', 'azurewebsites.net', 'cloudfront.net',
